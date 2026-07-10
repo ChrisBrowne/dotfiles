@@ -44,6 +44,15 @@ fi
 
 export YDOTOOL_SOCKET=/tmp/.ydotool_socket
 
+# Source local secrets (not checked in) from a .env in this same folder
+_my_bash_config_dir="$(dirname "${BASH_SOURCE[0]}")"
+if [ -f "$_my_bash_config_dir/.env" ]; then
+    set -a
+    . "$_my_bash_config_dir/.env"
+    set +a
+fi
+unset _my_bash_config_dir
+
 # Increase history capacity (Standard is usually 1000)
 export HISTSIZE=10000
 export HISTFILESIZE=20000
@@ -71,6 +80,6 @@ alias "wakeandromeda=sudo ether-wake 94:18:82:37:DB:15"
 alias l='ls -lah'
 
 alias gor='cd ~/dev/juxt/rorschach'
-alias gom='cd ~/dev/juxt/meridian'
+alias gom='cd ~/dev/juxt/meridian/main'
 alias gon='cd ~/dev/juxt/keybase/accounts/clients/nomura'
 
