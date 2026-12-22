@@ -74,9 +74,9 @@ export HISTIGNORE="history:exit"
 alias "..=cd .."
 alias "...=cd ../.."
 alias "rdpphoton=xfreerdp /v:photon.brownehq /u:chris /d:. /network:auto /audio-mode:0 /gfx:avc444 /size:3840x2160 /scale:180 /dynamic-resolution"
-alias "rdpandromeda=xfreerdp /v:andromeda.brownehq /u:localsvc /d:. /network:auto /audio-mode:0 /gfx:avc444 /size:3840x2160 /scale:180 /dynamic-resolution"
-alias "wakephoton=sudo ether-wake E8:6A:64:57:E1:A5"
-alias "wakeandromeda=sudo ether-wake 94:18:82:37:DB:15"
+alias "rdpsunflower=xfreerdp /v:sunflower.brownehq /u:localsvc /d:. /network:auto /audio-mode:0 /gfx:avc420 /size:3840x2160 /scale:180 /dynamic-resolution"
+alias wakephoton='sudo ether-wake -i "$(ip route show default | awk "{print \$5; exit}")" E8:6A:64:57:E1:A5'
+alias "wakesunflower=sudo ether-wake 94:18:82:37:DB:15"
 alias l='ls -lah'
 
 alias gor='cd ~/dev/juxt/rorschach'
